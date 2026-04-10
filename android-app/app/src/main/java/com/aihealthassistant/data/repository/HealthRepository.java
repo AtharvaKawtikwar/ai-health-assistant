@@ -10,6 +10,7 @@ import com.aihealthassistant.data.model.SleepLog;
 import com.aihealthassistant.data.model.WeeklyDashboardResponse;
 import com.aihealthassistant.data.model.WeeklyCheckIn;
 import com.aihealthassistant.data.model.WorkoutSession;
+import com.aihealthassistant.util.ApiErrorUtils;
 
 import java.util.HashMap;
 import java.util.List;
@@ -119,7 +120,7 @@ public class HealthRepository {
                 } else if (response.isSuccessful() && response.code() == 204) {
                     callback.onSuccess(null);
                 } else {
-                    callback.onError(fallbackMessage);
+                    callback.onError(ApiErrorUtils.extractErrorMessage(response, fallbackMessage));
                 }
             }
 

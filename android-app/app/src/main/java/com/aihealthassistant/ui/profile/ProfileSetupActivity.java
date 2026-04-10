@@ -4,10 +4,12 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.aihealthassistant.R;
 import com.aihealthassistant.data.model.Profile;
 import com.aihealthassistant.data.repository.ProfileRepository;
 import com.aihealthassistant.data.repository.RepositoryCallback;
 import com.aihealthassistant.databinding.ActivityProfileSetupBinding;
+import com.aihealthassistant.util.SelectionFieldHelper;
 import com.aihealthassistant.util.UiUtils;
 
 public class ProfileSetupActivity extends AppCompatActivity {
@@ -21,6 +23,7 @@ public class ProfileSetupActivity extends AppCompatActivity {
         binding = ActivityProfileSetupBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        setupSelectionFields();
         binding.saveProfileButton.setOnClickListener(v -> saveProfile());
         loadProfile();
     }
@@ -31,13 +34,13 @@ public class ProfileSetupActivity extends AppCompatActivity {
             public void onSuccess(Profile data) {
                 profileExists = true;
                 binding.ageInput.setText(String.valueOf(data.age));
-                binding.genderInput.setText(data.gender);
+                SelectionFieldHelper.setSelection(binding.genderInput, ProfileSetupActivity.this, R.array.gender_labels, R.array.gender_values, data.gender);
                 binding.heightInput.setText(data.height_cm);
                 binding.weightInput.setText(data.weight_kg);
                 binding.targetWeightInput.setText(data.target_weight_kg);
-                binding.goalInput.setText(data.fitness_goal);
-                binding.activityInput.setText(data.activity_level);
-                binding.experienceInput.setText(data.gym_experience);
+                SelectionFieldHelper.setSelection(binding.goalInput, ProfileSetupActivity.this, R.array.fitness_goal_labels, R.array.fitness_goal_values, data.fitness_goal);
+                SelectionFieldHelper.setSelection(binding.activityInput, ProfileSetupActivity.this, R.array.activity_level_labels, R.array.activity_level_values, data.activity_level);
+                SelectionFieldHelper.setSelection(binding.experienceInput, ProfileSetupActivity.this, R.array.gym_experience_labels, R.array.gym_experience_values, data.gym_experience);
                 binding.calorieTargetInput.setText(String.valueOf(data.daily_calorie_target));
                 binding.proteinTargetInput.setText(data.daily_protein_target);
                 binding.carbTargetInput.setText(data.daily_carb_target);
@@ -55,13 +58,13 @@ public class ProfileSetupActivity extends AppCompatActivity {
     private void saveProfile() {
         Profile profile = new Profile();
         profile.age = intValue(binding.ageInput);
-        profile.gender = value(binding.genderInput);
+        profile.gender = SelectionFieldHelper.getSelectedValue(binding.genderInput, this, R.array.gender_labels, R.array.gender_values);
         profile.height_cm = value(binding.heightInput);
         profile.weight_kg = value(binding.weightInput);
         profile.target_weight_kg = value(binding.targetWeightInput);
-        profile.fitness_goal = value(binding.goalInput);
-        profile.activity_level = value(binding.activityInput);
-        profile.gym_experience = value(binding.experienceInput);
+        profile.fitness_goal = SelectionFieldHelper.getSelectedValue(binding.goalInput, this, R.array.fitness_goal_labels, R.array.fitness_goal_values);
+        profile.activity_level = SelectionFieldHelper.getSelectedValue(binding.activityInput, this, R.array.activity_level_labels, R.array.activity_level_values);
+        profile.gym_experience = SelectionFieldHelper.getSelectedValue(binding.experienceInput, this, R.array.gym_experience_labels, R.array.gym_experience_values);
         profile.daily_calorie_target = intValue(binding.calorieTargetInput);
         profile.daily_protein_target = value(binding.proteinTargetInput);
         profile.daily_carb_target = value(binding.carbTargetInput);
@@ -80,6 +83,13 @@ public class ProfileSetupActivity extends AppCompatActivity {
                 UiUtils.toast(ProfileSetupActivity.this, message);
             }
         });
+    }
+
+    private void setupSelectionFields() {
+        SelectionFieldHelper.bind(binding.genderInput, this, R.array.gender_labels);
+        SelectionFieldHelper.bind(binding.goalInput, this, R.array.fitness_goal_labels);
+        SelectionFieldHelper.bind(binding.activityInput, this, R.array.activity_level_labels);
+        SelectionFieldHelper.bind(binding.experienceInput, this, R.array.gym_experience_labels);
     }
 
     private String value(com.google.android.material.textfield.TextInputEditText input) {

@@ -5,12 +5,14 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.aihealthassistant.R;
 import com.aihealthassistant.data.model.ExerciseLog;
 import com.aihealthassistant.data.model.WorkoutSession;
 import com.aihealthassistant.data.repository.HealthRepository;
 import com.aihealthassistant.data.repository.RepositoryCallback;
 import com.aihealthassistant.databinding.ActivityWorkoutLogBinding;
 import com.aihealthassistant.util.DateUtils;
+import com.aihealthassistant.util.SelectionFieldHelper;
 import com.aihealthassistant.util.UiUtils;
 
 import java.util.List;
@@ -30,6 +32,7 @@ public class WorkoutLogActivity extends AppCompatActivity {
         adapter = new WorkoutSessionAdapter(this::deleteWorkout);
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(this));
         binding.recyclerView.setAdapter(adapter);
+        setupSelectionFields();
         binding.dateInput.setText(DateUtils.today());
         binding.saveWorkoutButton.setOnClickListener(v -> saveWorkout());
         binding.addExerciseButton.setOnClickListener(v -> addExercise());
@@ -56,8 +59,8 @@ public class WorkoutLogActivity extends AppCompatActivity {
     private void saveWorkout() {
         WorkoutSession session = new WorkoutSession();
         session.date = value(binding.dateInput);
-        session.workout_type = value(binding.workoutTypeInput);
-        session.muscle_group = value(binding.muscleGroupInput);
+        session.workout_type = SelectionFieldHelper.getSelectedValue(binding.workoutTypeInput, this, R.array.workout_type_labels, R.array.workout_type_values);
+        session.muscle_group = SelectionFieldHelper.getSelectedValue(binding.muscleGroupInput, this, R.array.muscle_group_labels, R.array.muscle_group_values);
         session.duration_minutes = intValue(binding.durationInput);
         session.energy_rating = intValue(binding.energyInput);
         session.notes = value(binding.notesInput);
@@ -122,6 +125,11 @@ public class WorkoutLogActivity extends AppCompatActivity {
                 UiUtils.toast(WorkoutLogActivity.this, message);
             }
         });
+    }
+
+    private void setupSelectionFields() {
+        SelectionFieldHelper.bind(binding.workoutTypeInput, this, R.array.workout_type_labels);
+        SelectionFieldHelper.bind(binding.muscleGroupInput, this, R.array.muscle_group_labels);
     }
 
     private String value(com.google.android.material.textfield.TextInputEditText input) {

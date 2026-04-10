@@ -2,7 +2,7 @@ from datetime import timedelta
 from decimal import Decimal
 
 from django.conf import settings
-from django.db.models import Count, DecimalField, ExpressionWrapper, F, Q, Sum
+from django.db.models import Case, Count, DecimalField, ExpressionWrapper, F, IntegerField, Q, Sum, Value, When
 from django.utils import timezone
 
 from nutrition.models import FoodLog
@@ -481,4 +481,16 @@ def generate_daily_recommendations(user, selected_date=None):
     ]
     _call_ai_recommendations(user, selected_date, rules_payload)
 
-    return DailyInsight.objects.filter(user=user, date=selected_date).order_by("priority", "id")
+    return (
+        DailyInsight.objects.filter(user=user, date=selected_date)
+        .annotate(
+            priority_rank=Case(
+                When(priority="high", then=Value(0)),
+                When(priority="medium", then=Value(1)),
+                When(priority="low", then=Value(2)),
+                default=Value(99),
+                output_field=IntegerField(),
+            )
+        )
+        .order_by("priority_rank", "id")
+    )

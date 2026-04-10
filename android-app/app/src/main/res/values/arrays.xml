@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="gender_labels">
+        <item>Male</item>
+        <item>Female</item>
+        <item>Other</item>
+        <item>Prefer not to say</item>
+    </string-array>
+
+    <string-array name="gender_values">
+        <item>male</item>
+        <item>female</item>
+        <item>other</item>
+        <item>prefer_not_to_say</item>
+    </string-array>
+
+    <string-array name="fitness_goal_labels">
+        <item>Muscle gain</item>
+        <item>Fat loss</item>
+        <item>Maintenance</item>
+        <item>General fitness</item>
+    </string-array>
+
+    <string-array name="fitness_goal_values">
+        <item>muscle_gain</item>
+        <item>fat_loss</item>
+        <item>maintenance</item>
+        <item>general_fitness</item>
+    </string-array>
+
+    <string-array name="activity_level_labels">
+        <item>Sedentary</item>
+        <item>Lightly active</item>
+        <item>Moderately active</item>
+        <item>Very active</item>
+    </string-array>
+
+    <string-array name="activity_level_values">
+        <item>sedentary</item>
+        <item>lightly_active</item>
+        <item>moderately_active</item>
+        <item>very_active</item>
+    </string-array>
+
+    <string-array name="gym_experience_labels">
+        <item>Beginner</item>
+        <item>Intermediate</item>
+        <item>Advanced</item>
+    </string-array>
+
+    <string-array name="gym_experience_values">
+        <item>beginner</item>
+        <item>intermediate</item>
+        <item>advanced</item>
+    </string-array>
+
+    <string-array name="workout_type_labels">
+        <item>Strength</item>
+        <item>Cardio</item>
+        <item>Mobility</item>
+        <item>Sports</item>
+        <item>Mixed</item>
+    </string-array>
+
+    <string-array name="workout_type_values">
+        <item>strength</item>
+        <item>cardio</item>
+        <item>mobility</item>
+        <item>sports</item>
+        <item>mixed</item>
+    </string-array>
+
+    <string-array name="muscle_group_labels">
+        <item>Full body</item>
+        <item>Chest</item>
+        <item>Back</item>
+        <item>Legs</item>
+        <item>Shoulders</item>
+        <item>Arms</item>
+        <item>Core</item>
+        <item>Cardio</item>
+    </string-array>
+
+    <string-array name="muscle_group_values">
+        <item>full_body</item>
+        <item>chest</item>
+        <item>back</item>
+        <item>legs</item>
+        <item>shoulders</item>
+        <item>arms</item>
+        <item>core</item>
+        <item>cardio</item>
+    </string-array>
+</resources>

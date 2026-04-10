@@ -7,6 +7,7 @@ import com.aihealthassistant.data.model.RegisterRequest;
 import com.aihealthassistant.data.model.RefreshRequest;
 import com.aihealthassistant.data.model.TokenRefreshResponse;
 import com.aihealthassistant.data.model.User;
+import com.aihealthassistant.util.ApiErrorUtils;
 import com.aihealthassistant.util.SessionManager;
 
 import retrofit2.Call;
@@ -26,7 +27,7 @@ public class AuthRepository {
                     SessionManager.getInstance().saveSession(response.body().access, response.body().refresh);
                     callback.onSuccess(response.body());
                 } else {
-                    callback.onError("Login failed. Check your credentials.");
+                    callback.onError(ApiErrorUtils.extractErrorMessage(response, "Login failed. Check your credentials."));
                 }
             }
 
@@ -44,7 +45,7 @@ public class AuthRepository {
                 if (response.isSuccessful() && response.body() != null) {
                     callback.onSuccess(response.body());
                 } else {
-                    callback.onError("Signup failed. Please review your details.");
+                    callback.onError(ApiErrorUtils.extractErrorMessage(response, "Signup failed. Please review your details."));
                 }
             }
 
@@ -72,7 +73,8 @@ public class AuthRepository {
                     SessionManager.getInstance().updateAccessToken(response.body().access);
                     callback.onSuccess(response.body().access);
                 } else {
-                    callback.onError("Unable to refresh session.");
+                    SessionManager.getInstance().clearSession();
+                    callback.onError(ApiErrorUtils.extractErrorMessage(response, "Unable to refresh session."));
                 }
             }
 

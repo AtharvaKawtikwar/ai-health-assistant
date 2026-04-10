@@ -2,6 +2,7 @@ package com.aihealthassistant.data.repository;
 
 import com.aihealthassistant.data.api.ApiClient;
 import com.aihealthassistant.data.model.Profile;
+import com.aihealthassistant.util.ApiErrorUtils;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -19,8 +20,10 @@ public class ProfileRepository {
             public void onResponse(Call<Profile> call, Response<Profile> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     callback.onSuccess(response.body());
-                } else {
+                } else if (response.code() == 404) {
                     callback.onError("Profile not found");
+                } else {
+                    callback.onError(ApiErrorUtils.extractErrorMessage(response, "Unable to load profile."));
                 }
             }
 
@@ -61,7 +64,7 @@ public class ProfileRepository {
                 if (response.isSuccessful() && response.body() != null) {
                     callback.onSuccess(response.body());
                 } else {
-                    callback.onError("Unable to save profile.");
+                    callback.onError(ApiErrorUtils.extractErrorMessage(response, "Unable to save profile."));
                 }
             }
 

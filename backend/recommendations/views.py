@@ -1,3 +1,4 @@
+from django.db.models import Case, IntegerField, Value, When
 from rest_framework import permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -13,7 +14,15 @@ class TodayRecommendationsView(APIView):
 
     def get(self, request):
         selected_date = parse_date_param(request.query_params.get("date"))
-        insights = request.user.daily_insights.filter(date=selected_date).order_by("priority", "id")
+        insights = request.user.daily_insights.filter(date=selected_date).annotate(
+            priority_rank=Case(
+                When(priority="high", then=Value(0)),
+                When(priority="medium", then=Value(1)),
+                When(priority="low", then=Value(2)),
+                default=Value(99),
+                output_field=IntegerField(),
+            )
+        ).order_by("priority_rank", "id")
         if not insights.exists():
             insights = generate_daily_recommendations(request.user, selected_date)
         return Response(DailyInsightSerializer(insights, many=True).data, status=status.HTTP_200_OK)
