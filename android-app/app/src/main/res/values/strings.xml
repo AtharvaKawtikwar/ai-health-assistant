@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AI Health Assistant</string>
+    <string name="splash_subtitle">Track habits. Build momentum. Recover better.</string>
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to keep your nutrition, sleep, and training in sync.</string>
+    <string name="signup_title">Create your account</string>
+    <string name="signup_subtitle">Start building a daily routine with clean, useful tracking.</string>
+    <string name="login">Login</string>
+    <string name="logout">Logout</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="email">Email</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="first_name">First name</string>
+    <string name="last_name">Last name</string>
+    <string name="create_account">Create account</string>
+    <string name="already_have_account">Already have an account? Log in</string>
+    <string name="no_account">Don’t have an account? Sign up</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="progress">Progress</string>
+    <string name="today_summary">Today’s summary</string>
+    <string name="today_recommendations">Daily recommendations</string>
+    <string name="weekly_progress">Weekly progress</string>
+    <string name="profile_setup">Profile setup</string>
+    <string name="save_profile">Save profile</string>
+    <string name="log_food">Log food</string>
+    <string name="log_sleep">Log sleep</string>
+    <string name="log_workout">Log workout</string>
+    <string name="save_food_entry">Save food entry</string>
+    <string name="save_sleep_entry">Save sleep entry</string>
+    <string name="save_workout_entry">Save workout entry</string>
+    <string name="add_exercise">Add exercise</string>
+</resources>
+
